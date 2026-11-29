@@ -55,6 +55,17 @@ test.describe('before the first click', () => {
     expect(fill).toBe('rgb(101, 70, 47)');
   });
 
+  test('the plane offers its banner to advertisers by email, flying in without widening the page', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.reload();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+    const banner = page.getByRole('link', { name: /Sua empresa aqui/ });
+    await expect(banner).toHaveAttribute('href', /^mailto:contato@messias\.software\?subject=/);
+    await expect(banner).toBeInViewport({ ratio: 1 });
+  });
+
   test('taps show no blue browser highlight', async ({ page }) => {
     const color = await page.evaluate(
       () => getComputedStyle(document.querySelector('button')!).webkitTapHighlightColor,

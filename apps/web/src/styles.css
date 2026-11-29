@@ -222,6 +222,20 @@ app-planner-page .tagline {
   view-transition-name: tagline;
 }
 
+/* The plane flies in from beyond the right edge; that must not widen the page. Hidden first for
+   browsers without clip (iOS before 16). */
+app-planner-page .bar {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* The plane sits under the tagline, in the same column. */
+app-planner-page app-sky-ad {
+  view-transition-name: sky-ad;
+  max-width: calc(var(--column) - 32px);
+  margin: 8px auto 0;
+}
+
 app-planner-page .form {
   view-transition-name: form;
 }

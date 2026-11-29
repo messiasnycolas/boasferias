@@ -17,6 +17,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { FAQS, FAQ_UPDATED, HOME_DESCRIPTION, homeTitle } from './faq';
 import { RouterLink } from '@angular/router';
 import { Logo } from '../../site/ui/logo';
+import { SkyAd } from '../../site/ui/sky-ad';
 import { setPageMeta } from '../../site/ui/page-meta';
 import { SiteFooter } from '../../site/ui/site-footer';
 import { DEFAULT_LIMIT, WORK_WEEKS, defaultInput } from '../application/defaults';
@@ -73,7 +74,7 @@ const WEEKDAY_NAMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sext
 
 @Component({
   selector: 'app-planner-page',
-  imports: [BackToTop, CityField, DateField, Logo, PlanMonths, RouterLink, SiteFooter],
+  imports: [BackToTop, CityField, DateField, Logo, PlanMonths, RouterLink, SiteFooter, SkyAd],
   templateUrl: './planner-page.html',
   styleUrls: ['./planner-page.css', './switches.css', './location.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
