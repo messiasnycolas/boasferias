@@ -1,5 +1,9 @@
 :host {
   display: block;
+}
+
+/* Open, the Pix card takes the footer's whole width; the links move under it. */
+:host:has(.sheet:not([hidden])) {
   grid-column: 1 / -1;
 }
 

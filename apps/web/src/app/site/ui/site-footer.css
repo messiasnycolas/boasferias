@@ -2,6 +2,8 @@
   --focus: var(--coconut);
   /* Like the FAQ: content appearing above must not drag the page down with it. */
   overflow-anchor: none;
+  /* The footer splits by its own width, which follows each page's column. */
+  container-type: inline-size;
   display: block;
   max-width: var(--column);
   margin: 0 auto;
@@ -11,10 +13,22 @@
 
 footer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: 24px;
   padding-top: 24px;
   border-top: 1px solid rgb(243 226 191 / 25%);
+}
+
+/* The whale on the left, the links on the right, once each column fits the whale (220 px). */
+@container (min-width: 30rem) {
+  footer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.links {
+  display: grid;
+  align-content: start;
+  gap: 24px;
 }
 
 h2 {

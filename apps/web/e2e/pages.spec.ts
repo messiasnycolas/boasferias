@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { showPlans } from './helpers';
 
 const GUIDES = [
   ['/guias/ferias-clt', 'Como funcionam as férias na CLT'],
@@ -112,4 +113,45 @@ test('the whale ("Deixar um cafezinho") gives a Pix code to copy and a QR code',
   );
   const { violations } = await new AxeBuilder({ page }).include('app-site-footer').analyze();
   expect(violations).toEqual([]);
+});
+
+test('text is not selectable, except fields and the email address', async ({ page }) => {
+  await page.goto('/contato');
+  const select = (selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el) => getComputedStyle(el).userSelect);
+  expect(await select('h1')).toBe('none');
+  expect(await select('a[href^="mailto:"]')).toBe('text');
+  await page.goto('/');
+  expect(await select('main p')).toBe('none');
+  expect(await select('input')).toBe('text');
+});
+
+test('the footer puts the whale beside the links, in two halves, when the column is wide', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 800 });
+  const halves = async () => {
+    const footer = (await page.locator('app-site-footer footer').boundingBox())!;
+    const whale = (await page.locator('app-pix-donation').boundingBox())!;
+    const links = (await page.locator('app-site-footer .links').boundingBox())!;
+    expect(links.x).toBeGreaterThan(footer.x + footer.width / 2);
+    expect(Math.abs(links.y - whale.y)).toBeLessThan(2);
+  };
+  await page.goto('/sobre');
+  await halves();
+  await page.goto('/');
+  await showPlans(page);
+  await halves();
+});
+
+test('the open Pix card takes the whole footer width', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.goto('/sobre');
+  await page.getByRole('button', { name: 'Deixar um cafezinho via Pix' }).click();
+  const footer = (await page.locator('app-site-footer footer').boundingBox())!;
+  const sheet = (await page.locator('#pix-sheet').boundingBox())!;
+  expect(sheet.width).toBeGreaterThan(footer.width - 2);
 });

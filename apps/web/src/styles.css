@@ -66,6 +66,15 @@ body {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+  /* Reads as an app, not a document: no stray text highlights on taps and drags. */
+  user-select: none;
+}
+
+/* Fields stay editable and the email address stays copyable. */
+input,
+textarea,
+a[href^='mailto:']:not(app-sky-ad *) {
+  user-select: text;
 }
 
 ::selection {
