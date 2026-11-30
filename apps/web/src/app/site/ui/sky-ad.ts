@@ -77,7 +77,9 @@ export const SKY_AD: { text: string; label: string; href: string; rel: string | 
     }
     a {
       display: block;
-      width: min(100%, 440px);
+      /* The narrowest the header column gets on desktop (before the plans show): the plane keeps
+         its size when the column widens, so the reveal only slides it, never stretches it. */
+      width: min(100%, 380px);
       border-radius: 8px;
     }
     a:focus-visible {

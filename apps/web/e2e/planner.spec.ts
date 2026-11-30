@@ -203,6 +203,15 @@ test.describe('before the first click', () => {
     });
   }
 
+  test('showing the plans slides the plane but never resizes it', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    const width = () =>
+      page.locator('app-sky-ad a').evaluate((a) => a.getBoundingClientRect().width);
+    const before = await width();
+    await showPlans(page);
+    expect(await width()).toBe(before);
+  });
+
   const countTransitions = (page: Page) =>
     page.addInitScript(() => {
       const start = document.startViewTransition?.bind(document);

@@ -2,12 +2,21 @@
   <p>O Boas Férias é grátis. Ajudou você?</p>
   <button
     type="button"
-    class="raised"
+    class="whale"
     [attr.aria-expanded]="open()"
     aria-controls="pix-sheet"
     (click)="toggle()"
   >
-    Pague um café via Pix
+    <span class="visually-hidden">Deixar um cafezinho via Pix</span>
+    <!-- One blue with an ink outline; the words sit in the round of the head. -->
+    <svg viewBox="16 24 178 90" aria-hidden="true">
+      <path
+        d="M20 72C20 46 40 30 66 30C96 30 118 46 136 62C146 70 154 70 160 60L164 48C158 42 150 38 146 32C156 30 164 32 168 38C172 30 180 28 190 30C186 40 180 48 174 54C168 72 156 86 132 92C104 100 60 104 40 96C26 90 20 82 20 72Z"
+      />
+      <path d="M84 90C88 102 96 108 108 110C104 102 100 94 96 89" />
+      <text x="70" y="63">DEIXAR UM</text>
+      <text x="70" y="78">CAFEZINHO</text>
+    </svg>
   </button>
 </div>
 

@@ -15,7 +15,7 @@ const BRL = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 0,
 });
 
-/** "Pague um café": a Pix code to copy, and its QR code for paying from another screen. */
+/** "Deixar um cafezinho", the whale in the footer: a Pix code to copy, and its QR code for paying from another screen. */
 @Component({
   selector: 'app-pix-donation',
   templateUrl: './pix-donation.html',

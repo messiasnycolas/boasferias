@@ -92,11 +92,14 @@ test('the sitemap and llms.txt list every page', async ({ request }) => {
   }
 });
 
-test('"Pague um café" gives a Pix code to copy and a QR code', async ({ page, context }) => {
+test('the whale ("Deixar um cafezinho") gives a Pix code to copy and a QR code', async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/sobre');
   const footer = page.locator('app-site-footer');
-  await footer.getByRole('button', { name: 'Pague um café via Pix' }).click();
+  await footer.getByRole('button', { name: 'Deixar um cafezinho via Pix' }).click();
   // The radios are drawn as chips: tap the label, like a person would.
   await footer.locator('label', { hasText: '20' }).click();
   await expect(footer.getByRole('radio', { name: /20/ })).toBeChecked();
