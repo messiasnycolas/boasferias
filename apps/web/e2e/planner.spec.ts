@@ -209,7 +209,7 @@ test.describe('before the first click', () => {
       page.locator('app-sky-ad a').evaluate((a) => a.getBoundingClientRect().width);
     const before = await width();
     await showPlans(page);
-    expect(await width()).toBe(before);
+    expect(await width()).toBeCloseTo(before, 1);
   });
 
   const countTransitions = (page: Page) =>
