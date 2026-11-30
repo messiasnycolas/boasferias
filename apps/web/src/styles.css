@@ -268,6 +268,30 @@ app-planner-page .results[aria-busy='true'] {
   z-index: 1;
 }
 
+/* The name, toggle, plane and the page around them look the same before and after, so they only
+   slide, with no cross-fade: blending two full-screen pictures every frame halved the frame rate at
+   4K. Unnamed parts (FAQ, footer) switch at once. */
+::view-transition-old(root),
+::view-transition-old(brand),
+::view-transition-old(mode),
+::view-transition-old(sky-ad) {
+  display: none;
+}
+
+::view-transition-new(root),
+::view-transition-new(brand),
+::view-transition-new(mode),
+::view-transition-new(sky-ad) {
+  animation: none;
+}
+
+/* The tagline may rewrap as its box widens, so it keeps its small cross-fade; both pictures stay
+   at their own size instead of stretching with the box. */
+::view-transition-old(tagline),
+::view-transition-new(tagline) {
+  width: auto;
+}
+
 ::view-transition-new(results) {
   animation: rise-in 450ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }

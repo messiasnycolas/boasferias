@@ -235,6 +235,34 @@ test.describe('before the first click', () => {
     ).toBe(1);
   });
 
+  test('the first reveal slides the page without cross-fading it (too slow at 4K)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.addInitScript(() => {
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = ((update: () => Promise<void>) => {
+        const transition = start(update);
+        transition.ready.then(() => {
+          const style = (pseudo: string) => getComputedStyle(document.documentElement, pseudo);
+          Object.assign(window, {
+            oldRoot: style('::view-transition-old(root)').display,
+            newRootAnimation: style('::view-transition-new(root)').animationName,
+          });
+        });
+        return transition;
+      }) as typeof document.startViewTransition;
+    });
+    await page.reload();
+    await showPlans(page);
+    const seen = await page.evaluate(() => {
+      const { oldRoot, newRootAnimation } = window as unknown as Record<string, string>;
+      return { oldRoot, newRootAnimation };
+    });
+    expect(seen.oldRoot).toBe('none');
+    expect(seen.newRootAnimation).toBe('none');
+  });
+
   test('the first reveal morphs with the page still, then scrolls to the plans', async ({
     page,
   }) => {
