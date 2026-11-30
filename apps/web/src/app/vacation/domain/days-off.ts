@@ -40,10 +40,15 @@ export class DaysOff {
     return this.leave.has(day);
   }
 
-  /** Weekly paid rest: Sunday, or every non-work weekday when Sundays are worked. */
+  /**
+   * Weekly paid rest: Sunday when it is off (the law's preference). When Sundays are worked, the
+   * last day of each run of days off: resting Monday and Tuesday, Tuesday is the paid rest and
+   * Monday the extra day.
+   */
   isRestDay(day: DayNumber): boolean {
     const dayOfWeek = weekday(day);
-    return this.workdays.has(SUNDAY) ? !this.workdays.has(dayOfWeek) : dayOfWeek === SUNDAY;
+    if (!this.workdays.has(SUNDAY)) return dayOfWeek === SUNDAY;
+    return !this.workdays.has(dayOfWeek) && this.workdays.has((dayOfWeek + 1) % 7);
   }
 
   /** Consecutive days off right before `day`. */

@@ -45,7 +45,7 @@ Days are calendar days: weekends and holidays inside a period count as vacation.
 
 ## Start days before a day off (art. 134 §3)
 
-The law forbids starting in the 2 days before a holiday or the paid weekly rest, usually Sunday. Read literally, Monday to Friday may start Monday to Thursday. Part of the legal press and industry guidance treats the unworked Saturday as rest too, which also rules out Thursday, more so since EC 141/2026 guarantees 2 rest days a week; a TOTVS consulting note takes the literal reading. The TST's PN-100 (no start on a day off) was reportedly cancelled in 2025, unconfirmed. The planner takes the cautious reading by default: no start in the 2 days before any weekly day off. "Começar também na quinta" (named after the days it frees, shown only when it frees some) switches to the literal reading.
+The law forbids starting in the 2 days before a holiday or the paid weekly rest, usually Sunday. Read literally, Monday to Friday may start Monday to Thursday. Part of the legal press and industry guidance treats the unworked Saturday as rest too, which also rules out Thursday, more so since EC 141/2026 guarantees 2 rest days a week; a TOTVS consulting note takes the literal reading. The TST's PN-100 (no start on a day off) was reportedly cancelled in 2025, unconfirmed. The planner takes the cautious reading by default: no start in the 2 days before any weekly day off. "Começar também na quinta" (named after the days it frees, shown only when it frees some) switches to the literal reading. The paid rest is Sunday when it is off; when Sundays are worked, it is the last day of each run of days off (resting Monday and Tuesday, Tuesday), so the switch frees Saturday there.
 
 ## End of the 6x1 week (EC 141/2026)
 

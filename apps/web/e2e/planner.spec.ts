@@ -1032,4 +1032,16 @@ test.describe('start days (art. 134 §3)', () => {
     await page.getByRole('radio', { name: 'CLT' }).click();
     await expect(freeThursday).toBeChecked();
   });
+
+  test('working Sundays and resting Monday and Tuesday, the switch offers Saturday', async ({
+    page,
+  }) => {
+    await page.getByText('Mais filtros', { exact: true }).click();
+    await page.getByRole('radio', { name: 'Outra' }).click();
+    for (const day of ['domingo', 'segunda', 'terça', 'sábado'])
+      await page.getByRole('button', { name: day, exact: true }).click();
+    const freeSaturday = page.getByRole('switch', { name: 'Começar também no sábado' });
+    await freeSaturday.click();
+    await expect(freeSaturday).toBeChecked();
+  });
 });

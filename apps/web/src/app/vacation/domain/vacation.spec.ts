@@ -84,10 +84,13 @@ describe('CLT rules', () => {
     expect(literalOnlyStarts(MON_FRI)).toEqual([4]);
     expect(literalOnlyStarts(MON_SAT)).toEqual([]);
     expect(literalOnlyStarts([1, 2, 4, 5, 6])).toEqual([1, 2]); // off on Wednesdays and Sundays
-    expect(literalOnlyStarts([0, 1, 2, 4, 5, 6])).toEqual([]); // Sundays worked: every day off is rest
+    expect(literalOnlyStarts([0, 1, 2, 4, 5, 6])).toEqual([]); // one day off: it is the paid rest
+    // Sundays worked, Monday and Tuesday off: Tuesday is the paid rest, so Saturday is freed.
+    expect(literalOnlyStarts([0, 3, 4, 5, 6])).toEqual([6]);
+    expect(literalOnlyStarts([2, 3, 4, 5, 6])).toEqual([]); // Sunday and Monday off: Sunday rules
   });
 
-  it('treats every non-work day as rest when Sundays are worked', () => {
+  it('takes the last day off of each run as the rest when Sundays are worked', () => {
     const daysOff = new DaysOff([0, 1, 2, 4, 5, 6], []); // off on Wednesdays only
     expect(canStartClt(d('2027-08-02'), daysOff)).toBe(false); // Monday
     expect(canStartClt(d('2027-08-05'), daysOff)).toBe(true); // Thursday
