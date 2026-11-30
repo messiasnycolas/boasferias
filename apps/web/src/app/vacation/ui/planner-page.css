@@ -370,7 +370,7 @@ legend + .hint {
 .results {
   --focus: var(--coconut);
   outline: none;
-  color: var(--sand);
+  color: var(--coconut);
 }
 
 /* Card heads are styled in styles.css; this is the title on the sea. */
