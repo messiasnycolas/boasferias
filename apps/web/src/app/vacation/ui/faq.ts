@@ -27,7 +27,7 @@ export const FAQS: readonly HomeFaq[] = [
   {
     question: 'As férias podem começar em qualquer dia?',
     answer:
-      'Não podem começar nos 2 dias antes de um feriado ou do descanso semanal (art. 134, §3º). O Boas Férias já evita essas datas.',
+      'Não podem começar nos 2 dias antes de um feriado ou do descanso semanal (art. 134, §3º). Por cautela, o Boas Férias também evita os 2 dias antes dos outros dias sem trabalho, como a quinta-feira para quem não trabalha no sábado. Se a sua empresa aceitar, você libera esses dias em Mais filtros.',
     guide: '/guias/dividir-ferias',
   },
   {
@@ -48,13 +48,19 @@ export const FAQS: readonly HomeFaq[] = [
       'Na CLT, sim, porque a contagem é em dias corridos. O ganho está nos feriados e fins de semana colados no começo e no fim, e é isso que o Boas Férias procura.',
   },
   {
+    question: 'O fim da escala 6x1 muda minhas férias?',
+    answer:
+      'As regras das férias continuam as mesmas: 30 dias corridos, em até 3 períodos. A Emenda Constitucional 141/2026 muda a jornada: até 42 horas por semana a partir de 16/12/2026 e 40 horas a partir de 16/12/2027, com 2 dias de descanso por semana. Se a sua escala mudar, ajuste os dias de trabalho em Mais filtros.',
+    guide: '/guias/ferias-clt',
+  },
+  {
     question: 'E se eu for PJ?',
     answer:
       'Depende do contrato com a empresa. A CLT não vale para PJ: algumas empresas pagam dias de descanso, outras não, e cada uma tem as suas regras. Escolha "PJ" e informe quantos dias úteis você pode parar e em quantas partes. O Boas Férias segue essas regras e encaixa os dias entre fins de semana e feriados.',
   },
 ];
 
-export const FAQ_UPDATED = '25/11/2026';
+export const FAQ_UPDATED = '30/11/2026';
 
 export const HOME_DESCRIPTION =
   'Tenha mais dias de descanso do que você esperava. Com feriados nacionais, estaduais e municipais. Seja CLT ou PJ.';

@@ -1,4 +1,5 @@
 import { SuggestInput, suggestPlans } from './suggest-plans';
+import { parseIsoDate, weekday } from '../../calendar/domain/calendar-date';
 
 const base: SuggestInput = {
   mode: 'clt',
@@ -14,6 +15,7 @@ const base: SuggestInput = {
   addedHolidays: [],
   leaveDays: ['2027-08-13'],
   creditDays: 0,
+  startBeforeDayOff: false,
   creditInRow: false,
   minPeriod: 1,
   maxPeriod: 30,
@@ -234,5 +236,25 @@ describe('company rules', () => {
     });
     if (!result.ok) throw new Error(result.error);
     expect(result.plans.length).toBeGreaterThan(0);
+  });
+
+  it('CLT, Monday to Friday: no plan starts on a Thursday unless the switch allows it', () => {
+    const thursdays = (startBeforeDayOff: boolean) => {
+      // Thursday 5 to Monday 9 August 2027: the only 5-day period starts on the Thursday.
+      const result = suggestPlans({
+        ...base,
+        days: 5,
+        maxPeriods: 1,
+        earliestStart: '2027-08-05',
+        deadline: '2027-08-09',
+        startBeforeDayOff,
+      });
+      if (!result.ok) throw new Error(result.error);
+      return result.plans
+        .flatMap((p) => p.periods)
+        .filter((p) => weekday(parseIsoDate(p.start) as number) === 4).length;
+    };
+    expect(thursdays(false)).toBe(0);
+    expect(thursdays(true)).toBe(1);
   });
 });

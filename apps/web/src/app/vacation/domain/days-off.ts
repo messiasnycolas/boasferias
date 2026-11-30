@@ -27,6 +27,11 @@ export class DaysOff {
     return this.workdays.has(weekday(day)) && !this.holidays.has(day) && !this.leave.has(day);
   }
 
+  /** Outside the work week, like Saturday for Monday to Friday. */
+  isWeeklyDayOff(day: DayNumber): boolean {
+    return !this.workdays.has(weekday(day));
+  }
+
   isHoliday(day: DayNumber): boolean {
     return this.holidays.has(day);
   }

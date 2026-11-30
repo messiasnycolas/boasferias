@@ -13,7 +13,7 @@ export interface Guide {
   faqs: readonly Faq[];
 }
 
-export const GUIDES_UPDATED = '25/11/2026';
+export const GUIDES_UPDATED = '30/11/2026';
 
 export const GUIDES: readonly Guide[] = [
   {
@@ -60,6 +60,11 @@ export const GUIDES: readonly Guide[] = [
         question: 'A empresa pode marcar minhas férias sem me consultar?',
         answer:
           'Pode. Quem escolhe a data é a empresa (art. 136), desde que avise por escrito com 30 dias de antecedência (art. 135) e conceda as férias dentro do período concessivo.',
+      },
+      {
+        question: 'O fim da escala 6x1 muda as férias?',
+        answer:
+          'As regras das férias continuam as mesmas. A Emenda Constitucional 141/2026 muda a jornada: até 42 horas por semana a partir de 16/12/2026 e 40 horas a partir de 16/12/2027, com 2 dias de descanso por semana.',
       },
       {
         question: 'Se eu sair da empresa, recebo as férias?',
@@ -134,7 +139,7 @@ export const GUIDES: readonly Guide[] = [
       },
       {
         heading: 'Em que dias as férias não podem começar',
-        text: 'As férias não podem começar nos 2 dias antes de um feriado ou do descanso semanal remunerado (art. 134, §3º). Para quem trabalha de segunda a sexta e descansa no domingo, isso exclui sexta e sábado, e sobra de segunda a quinta. Numa semana com feriado, saem também os 2 dias antes dele: com feriado na quarta, segunda e terça ficam de fora.',
+        text: 'As férias não podem começar nos 2 dias antes de um feriado ou do descanso semanal remunerado (art. 134, §3º). O descanso semanal costuma ser o domingo, então, pela letra da lei, ficam de fora sexta e sábado. Para quem também não trabalha no sábado, parte dos especialistas recomenda evitar ainda a quinta, tratando o sábado como descanso, ainda mais com os 2 dias de descanso por semana da Emenda Constitucional 141/2026. Assim, sobram segunda, terça e quarta. Numa semana com feriado, saem também os 2 dias antes dele: com feriado na quarta, segunda e terça ficam de fora, e a semana inteira fica sem dia de começo (pela letra da lei, sobra a quinta). A [calculadora](/) segue a leitura cautelosa, e você pode liberar a quinta em Mais filtros se a sua empresa aceitar.',
       },
       {
         heading: 'Como dividir para aproveitar melhor',

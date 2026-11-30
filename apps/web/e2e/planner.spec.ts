@@ -117,7 +117,7 @@ test.describe('before the first click', () => {
   });
 
   test('open sections leave space before the next divider', async ({ page }) => {
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     await page.getByText('Feriados no período').click();
     const gaps = await page.locator('details.more[open]').evaluateAll((sections) =>
       sections.map((section) => {
@@ -153,9 +153,9 @@ test.describe('before the first click', () => {
   test('lists the holidays in their own closed section', async ({ page }) => {
     const section = page.locator('details', { hasText: 'Feriados no período' });
     await expect(section).not.toHaveAttribute('open');
-    await expect(page.locator('details', { hasText: 'Mais filtros' })).not.toContainText(
-      'Sexta-feira Santa',
-    );
+    await expect(
+      page.locator('details').filter({ has: page.getByText('Mais filtros', { exact: true }) }),
+    ).not.toContainText('Sexta-feira Santa');
     await page.getByText('Feriados no período').click();
     await expect(section.locator('.holidays li').first()).toBeVisible();
   });
@@ -279,7 +279,7 @@ test.describe('before the first click', () => {
       }) as typeof document.startViewTransition;
     });
     await page.reload();
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     await page.getByRole('button', { name: 'Ver melhores datas' }).click();
     await expect(page.locator('.results')).toBeFocused();
     await expect
@@ -375,7 +375,7 @@ test.describe('with the plans shown', () => {
   });
 
   test('never says folga', async ({ page }) => {
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     await page.getByText('Feriados no período').click();
     await expect(page.locator('body')).not.toContainText(/folga/i);
   });
@@ -391,7 +391,7 @@ test.describe('with the plans shown', () => {
     await expect(firstPlan(page)).not.toHaveText(before);
 
     const afterRemoval = await firstPlan(page).innerText();
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     await page.getByLabel('Primeiro dia').fill('09/02/2027');
     await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
     await expect(firstPlan(page)).not.toHaveText(afterRemoval);
@@ -424,7 +424,7 @@ test.describe('with the plans shown', () => {
     await expect(page.getByText('Na CLT, use de 5 a 30 dias')).toBeVisible();
 
     await page.getByLabel('Dias de férias').fill('30');
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     await page.getByLabel('Terminar até').fill('20/02/2027');
     await expect(page.getByText('Nenhum plano cabe')).toBeVisible();
   });
@@ -436,7 +436,7 @@ test.describe('with the plans shown', () => {
   });
 
   test('shows and takes dates as dd/mm/aaaa, whatever the phone language', async ({ page }) => {
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     await expect(page.getByLabel('Começar a partir de')).toHaveValue('09/02/2027');
     await page.getByRole('radio', { name: 'PJ' }).click();
     await expect(page.getByLabel('Começar a partir de')).toHaveValue('17/01/2027'); // a week ahead
@@ -450,7 +450,7 @@ test.describe('with the plans shown', () => {
   test('adds a leave range like a flight search: first day required, last day optional', async ({
     page,
   }) => {
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     const add = page.getByRole('button', { name: 'Adicionar', exact: true });
     await expect(add).toBeDisabled();
 
@@ -476,7 +476,7 @@ test.describe('with the plans shown', () => {
   });
 
   test('counts the marked days out of 10 and stops adding at 10', async ({ page }) => {
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     const group = page.locator('fieldset', { hasText: 'Dias já marcados' });
     await expect(group).toContainText('(0/10)');
     const add = page.getByRole('button', { name: 'Adicionar', exact: true });
@@ -500,7 +500,7 @@ test.describe('with the plans shown', () => {
   });
 
   test('banco de horas days show as their own row and legend item', async ({ page }) => {
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     await page
       .getByRole('button', { name: 'Mais um dia de banco de horas' })
       .click({ clickCount: 3 });
@@ -514,7 +514,7 @@ test.describe('with the plans shown', () => {
   });
 
   test('the banco de horas balance is for CLT only', async ({ page }) => {
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     await expect(page.getByText('Saldo para encaixar')).toBeVisible();
     await page.getByRole('radio', { name: 'PJ' }).click();
     await expect(page.getByText('Saldo para encaixar')).toHaveCount(0);
@@ -595,7 +595,7 @@ test.describe('with the plans shown', () => {
       test.use({ viewport: { width, height: width === 344 ? 882 : 800 } });
 
       test('every option fits the screen, is accessible and easy to tap', async ({ page }) => {
-        await page.getByText('Mais filtros').click();
+        await page.getByText('Mais filtros', { exact: true }).click();
         await page.getByText('Feriados no período').click();
         await page.getByRole('radio', { name: 'Outra' }).click();
         await page.getByRole('button', { name: 'Mais um dia de banco de horas' }).click();
@@ -639,7 +639,7 @@ test.describe('with the plans shown', () => {
       test('date fields are as wide as a date and its calendar button, not the column', async ({
         page,
       }) => {
-        await page.getByText('Mais filtros').click();
+        await page.getByText('Mais filtros', { exact: true }).click();
         await page.getByText('Feriados no período').click();
         const fields = page.locator('app-date-field');
         for (const field of await fields.all()) {
@@ -675,7 +675,7 @@ test.describe('desktop form beside the plans', () => {
     page,
   }) => {
     await showPlans(page);
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     await page.getByText('Feriados no período').click();
     await page.getByRole('radio', { name: 'Outra' }).click();
     const form = page.locator('form.form');
@@ -715,7 +715,7 @@ test('both switches slide one indicator under the chosen option', async ({ page 
     .poll(async () => Math.abs((await indicator('Regime de trabalho')).x - (await offset('PJ'))))
     .toBeLessThan(1);
 
-  await page.getByText('Mais filtros').click();
+  await page.getByText('Mais filtros', { exact: true }).click();
   await page.getByRole('radio', { name: 'Outra' }).click();
   await expect
     .poll(async () => Math.abs((await indicator('Semana de trabalho')).x - (await offset('Outra'))))
@@ -994,7 +994,7 @@ test.describe('FAQ', () => {
 
 test.describe('company rules', () => {
   test('keep CLT splits possible, and say when they leave no plan', async ({ page }) => {
-    await page.getByText('Mais filtros').click();
+    await page.getByText('Mais filtros', { exact: true }).click();
     const longest = page.getByLabel('Período máximo', { exact: true });
     await longest.fill('14');
     await expect(page.getByRole('button', { name: 'Menos um dia: Período máximo' })).toBeDisabled();
@@ -1012,5 +1012,24 @@ test.describe('company rules', () => {
     await expect(page.getByRole('heading', { name: 'Plano A', exact: true })).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).include('form').analyze();
     expect(violations).toEqual([]);
+  });
+});
+
+test.describe('start days (art. 134 §3)', () => {
+  test('Monday to Friday: Thursday is off by default, and the switch frees it', async ({
+    page,
+  }) => {
+    await page.getByText('Mais filtros', { exact: true }).click();
+    const freeThursday = page.getByRole('switch', { name: 'Começar também na quinta' });
+    await expect(freeThursday).not.toBeChecked();
+    await page.getByRole('radio', { name: 'Seg–Sáb' }).click();
+    await expect(freeThursday).toHaveCount(0); // nothing to free when only Sunday is off
+    await page.getByRole('radio', { name: 'Seg–Sex' }).click();
+    await freeThursday.click();
+    await expect(freeThursday).toBeChecked();
+    await page.getByRole('radio', { name: 'PJ' }).click();
+    await expect(freeThursday).toHaveCount(0); // PJ has no start rule
+    await page.getByRole('radio', { name: 'CLT' }).click();
+    await expect(freeThursday).toBeChecked();
   });
 });

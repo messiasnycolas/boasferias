@@ -22,6 +22,7 @@ import { setPageMeta } from '../../site/ui/page-meta';
 import { SiteFooter } from '../../site/ui/site-footer';
 import { DEFAULT_LIMIT, WORK_WEEKS, defaultInput } from '../application/defaults';
 import { CREDIT_MAX_DAYS } from '../domain/credit';
+import { literalOnlyStarts } from '../domain/clt';
 import { LeaveError, MAX_LEAVE_RUNS, expandLeave, groupLeave } from '../application/leave-days';
 import { planCalendar } from '../application/plan-calendar';
 import { parseIsoDate } from '../../calendar/domain/calendar-date';
@@ -139,6 +140,14 @@ export class PlannerPage {
   protected readonly states = STATE_OPTIONS;
   protected readonly planLetter = planLetter;
 
+  /** "na quinta" for Monday to Friday: the start days the literal reading of art. 134 §3 frees. */
+  protected readonly literalStarts = computed(() => {
+    const days = literalOnlyStarts(this.form().workWeek);
+    return days.length
+      ? days.map((day) => (day % 6 === 0 ? 'no ' : 'na ') + WEEKDAY_NAMES[day]).join(' ou ')
+      : null;
+  });
+
   protected readonly weekPreset = computed<WeekPreset>(() => {
     if (this.customWeek()) return 'custom';
     const week = this.form().workWeek.join();
@@ -228,7 +237,7 @@ export class PlannerPage {
   protected setMode(mode: Mode): void {
     if (mode === this.form().mode) return;
     const { workWeek, state, city, removedHolidays, addedHolidays, leaveDays } = this.form();
-    const { minPeriod, maxPeriod, periodGap } = this.form();
+    const { minPeriod, maxPeriod, periodGap, startBeforeDayOff } = this.form();
     const [shortest, longest] = LIMITS[mode].periodLength;
     const oldLongest = this.limits().periodLength[1];
     // Company rules stay; no limit stays no limit, and the CLT floor of 14 applies.
@@ -239,6 +248,7 @@ export class PlannerPage {
       minPeriod: Math.min(Math.max(minPeriod, shortest), max),
       maxPeriod: max,
       periodGap,
+      startBeforeDayOff,
       workWeek,
       state,
       city,

@@ -38,6 +38,7 @@ describe('defaultInput', () => {
       addedHolidays: [],
       leaveDays: [],
       creditDays: 0,
+      startBeforeDayOff: false,
       creditInRow: false,
       minPeriod: 5,
       maxPeriod: 30,

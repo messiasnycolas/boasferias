@@ -1,6 +1,6 @@
 # Vacation rules
 
-What the calculator assumes, with sources. Verified 2026-11-14.
+What the calculator assumes, with sources. Verified 2026-11-14; start days and the end of 6x1 checked 2026-11-30.
 
 ## CLT (Decreto-lei 5.452/1943)
 
@@ -8,7 +8,7 @@ What the calculator assumes, with sources. Verified 2026-11-14.
 | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | 30 calendar days per 12 months; 24/18/12 with 6-14/15-23/24-32 unjustified absences (user enters the days available, minimum 5 after selling) | art. 130                          |
 | Up to 3 periods; one >= 14 days, the others >= 5                                                                                              | art. 134 §1                       |
-| No start in the 2 days before a holiday or the weekly paid rest day                                                                           | art. 134 §3                       |
+| No start in the 2 days before a holiday or the weekly paid rest day; by default also not before any other weekly day off (see below)          | art. 134 §3                       |
 | Written notice >= 30 days before the start                                                                                                    | art. 135                          |
 | Employer chooses the dates: results are suggestions to negotiate                                                                              | art. 136                          |
 | Sell 1/3 for cash (abono pecuniário); request up to 15 days before the acquisition period ends (not checked)                                  | art. 143                          |
@@ -42,3 +42,11 @@ Days are calendar days: weekends and holidays inside a period count as vacation.
 ## Later
 
 - Shift work with rest days other than Sunday; domestic workers (LC 150/2015); collective vacations (art. 139).
+
+## Start days before a day off (art. 134 §3)
+
+The law forbids starting in the 2 days before a holiday or the paid weekly rest, usually Sunday. Read literally, Monday to Friday may start Monday to Thursday. Part of the legal press and industry guidance treats the unworked Saturday as rest too, which also rules out Thursday, more so since EC 141/2026 guarantees 2 rest days a week; a TOTVS consulting note takes the literal reading. The TST's PN-100 (no start on a day off) was reportedly cancelled in 2025, unconfirmed. The planner takes the cautious reading by default: no start in the 2 days before any weekly day off. "Começar também na quinta" (named after the days it frees, shown only when it frees some) switches to the literal reading.
+
+## End of the 6x1 week (EC 141/2026)
+
+Constitutional Amendment 141, promulgated 2026-10-16 and regulated by Decreto 13.173 on 2026-11-19: up to 42 hours a week from 2026-12-16 and 40 from 2027-12-16, with 2 rest days a week, with exceptions (for example, graduates earning over 2.5 times the INSS ceiling). Vacation rules do not change. The planner keeps Seg–Sáb, for exceptions and dates before the change, with a hint in CLT mode. The CNC asked the STF to delay the schedule; check before relying on the dates.

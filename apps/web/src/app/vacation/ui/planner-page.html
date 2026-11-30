@@ -203,7 +203,30 @@
                 }
               </div>
             }
+            @if (form().mode === 'clt' && weekPreset() === 'mon-sat') {
+              <p class="hint">
+                A partir de 16/12/2026, a CLT garante 2 dias de descanso por semana (Emenda
+                Constitucional 141). Confira se a sua escala muda.
+              </p>
+            }
           </fieldset>
+
+          @if (form().mode === 'clt' ? literalStarts() : null; as days) {
+            <label class="field switch">
+              <span>Começar também {{ days }}</span>
+              <input
+                type="checkbox"
+                role="switch"
+                [checked]="form().startBeforeDayOff"
+                (change)="patch({ startBeforeDayOff: $any($event.target).checked })"
+              />
+            </label>
+            <p class="hint">
+              A CLT proíbe começar nos 2 dias antes de um feriado ou do repouso semanal (domingo).
+              Por cautela, o planejador também evita os 2 dias antes dos outros dias sem trabalho.
+              Ligue se a sua empresa aceita.
+            </p>
+          }
 
           <fieldset class="field stacked group">
             <legend>Licença ou banco de horas</legend>
@@ -447,6 +470,9 @@
             {{ formatDate(form().deadline) }}. Aumente o prazo ou reduza os dias.
             @if (rulesSet()) {
               Ou afrouxe as regras da empresa, em "Mais filtros".
+            }
+            @if (form().mode === 'clt' && !form().startBeforeDayOff && literalStarts(); as days) {
+              Se a sua empresa aceitar, ligue "Começar também {{ days }}", em "Mais filtros".
             }
           </div>
         } @else if (!result()) {

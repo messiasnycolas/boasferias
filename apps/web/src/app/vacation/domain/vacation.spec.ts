@@ -1,6 +1,12 @@
 import { DayNumber, parseIsoDate, toIsoDate } from '../../calendar/domain/calendar-date';
 import { holidays } from '../../calendar/domain/holidays';
-import { canStartClt, cltCandidates, cltEarliestStart, enjoyedDays } from './clt';
+import {
+  canStartClt,
+  cltCandidates,
+  cltEarliestStart,
+  enjoyedDays,
+  literalOnlyStarts,
+} from './clt';
 import { creditCandidates } from './credit';
 import { DaysOff, MON_FRI, MON_SAT } from './days-off';
 import { pjCandidates } from './pj';
@@ -60,11 +66,25 @@ describe('CLT rules', () => {
 
   it('never starts in the 2 days before Sunday or a holiday', () => {
     const daysOff = new DaysOff(MON_FRI, [d('2027-08-13')]);
-    const allowed = (iso: string) => canStartClt(d(iso), daysOff);
-    expect(allowed('2027-08-05')).toBe(true); // Thursday
+    const allowed = (iso: string) => canStartClt(d(iso), daysOff, true);
+    expect(allowed('2027-08-05')).toBe(true); // Thursday: only Sunday is the paid rest
     expect(allowed('2027-08-06')).toBe(false); // Friday, Sunday ahead
     expect(allowed('2027-08-11')).toBe(false); // Wednesday, holiday on Friday
     expect(allowed('2027-08-07')).toBe(false); // Saturday is not a workday
+  });
+
+  it('by default also keeps off the 2 days before Saturday off: Monday to Wednesday', () => {
+    const daysOff = new DaysOff(MON_FRI, []);
+    const allowed = (iso: string) => canStartClt(d(iso), daysOff);
+    expect(allowed('2027-08-04')).toBe(true); // Wednesday
+    expect(allowed('2027-08-05')).toBe(false); // Thursday, Saturday ahead
+  });
+
+  it('names the weekdays only the literal reading frees: Thursday for Monday to Friday', () => {
+    expect(literalOnlyStarts(MON_FRI)).toEqual([4]);
+    expect(literalOnlyStarts(MON_SAT)).toEqual([]);
+    expect(literalOnlyStarts([1, 2, 4, 5, 6])).toEqual([1, 2]); // off on Wednesdays and Sundays
+    expect(literalOnlyStarts([0, 1, 2, 4, 5, 6])).toEqual([]); // Sundays worked: every day off is rest
   });
 
   it('treats every non-work day as rest when Sundays are worked', () => {
@@ -170,17 +190,20 @@ describe('leave (days already scheduled)', () => {
   const daysOff = new DaysOff(MON_FRI, [], leave);
 
   it('is never covered by vacation, which may end the day before or start the day after', () => {
-    const candidates = cltCandidates(daysOff, FROM, TO, 5, 3);
+    // Literal reading: the Thursday after the leave may start.
+    const candidates = cltCandidates(daysOff, FROM, TO, 5, 3, true);
     expect(candidates.some((c) => c.start <= leave[2] && c.end >= leave[0])).toBe(false);
     expect(candidates.some((c) => toIsoDate(c.end) === '2027-08-08')).toBe(true);
     expect(candidates.some((c) => toIsoDate(c.start) === '2027-08-12')).toBe(true);
   });
 
   it('does not block CLT starts the way a holiday does', () => {
-    expect(canStartClt(d('2027-08-05'), daysOff)).toBe(true); // Thursday, leave ahead
-    expect(canStartClt(d('2027-08-05'), new DaysOff(MON_FRI, leave))).toBe(true);
-    expect(canStartClt(d('2027-08-12'), new DaysOff(MON_FRI, [], [d('2027-08-13')]))).toBe(true);
-    expect(canStartClt(d('2027-08-12'), new DaysOff(MON_FRI, [d('2027-08-13')]))).toBe(false);
+    // Literal reading, so Thursdays are open and only the leave could block them.
+    const allowed = (iso: string, off: DaysOff) => canStartClt(d(iso), off, true);
+    expect(allowed('2027-08-05', daysOff)).toBe(true); // Thursday, leave ahead
+    expect(allowed('2027-08-05', new DaysOff(MON_FRI, leave))).toBe(true);
+    expect(allowed('2027-08-12', new DaysOff(MON_FRI, [], [d('2027-08-13')]))).toBe(true);
+    expect(allowed('2027-08-12', new DaysOff(MON_FRI, [d('2027-08-13')]))).toBe(false);
   });
 
   it('joins the block of days off next to it', () => {

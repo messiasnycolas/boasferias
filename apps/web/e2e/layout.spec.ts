@@ -67,7 +67,7 @@ const states: [string, (page: Page) => Promise<void>][] = [
   [
     'more filters, workdays "Outra"',
     async (page) => {
-      await page.getByText('Mais filtros').click();
+      await page.getByText('Mais filtros', { exact: true }).click();
       await page.getByRole('radio', { name: 'Outra' }).click();
       await expect(page.locator('.chip')).toHaveCount(7);
     },
@@ -75,7 +75,7 @@ const states: [string, (page: Page) => Promise<void>][] = [
   [
     'more filters with banco de horas and a credit plan',
     async (page) => {
-      await page.getByText('Mais filtros').click();
+      await page.getByText('Mais filtros', { exact: true }).click();
       await page.getByRole('button', { name: 'Mais um dia de banco de horas' }).click();
       await page.getByRole('button', { name: 'Mais um dia de banco de horas' }).click();
       await page.getByRole('button', { name: 'Mais um dia de banco de horas' }).click();
@@ -89,7 +89,7 @@ const states: [string, (page: Page) => Promise<void>][] = [
   [
     'holiday list open',
     async (page) => {
-      await page.getByText('Mais filtros').click();
+      await page.getByText('Mais filtros', { exact: true }).click();
       await page.getByText('Feriados no período').click();
     },
   ],

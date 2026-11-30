@@ -54,6 +54,8 @@ export interface SuggestInput {
   deadline: string;
   /** Worked weekdays, 0 = Sunday. */
   workWeek: readonly number[];
+  /** CLT only: also start in the 2 days before a weekly day off that is not the paid rest. */
+  startBeforeDayOff: boolean;
   /** Where the worker is: adds the state's holidays. */
   state: Uf | null;
   /** The city's holidays, once a city in that state is chosen. */
@@ -256,7 +258,7 @@ export function suggestPlans(input: SuggestInput): SuggestResult {
     maxPeriods: input.maxPeriods,
     splitNeedsLong: clt,
     candidates: clt
-      ? cltCandidates(daysOff, from, to, units, input.maxPeriods)
+      ? cltCandidates(daysOff, from, to, units, input.maxPeriods, input.startBeforeDayOff)
       : pjCandidates(daysOff, from, to, units),
     limit: input.limit,
     credit: {

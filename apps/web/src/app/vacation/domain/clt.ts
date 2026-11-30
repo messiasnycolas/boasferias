@@ -1,4 +1,4 @@
-import { DayNumber, addDays } from '../../calendar/domain/calendar-date';
+import { DayNumber, addDays, weekday } from '../../calendar/domain/calendar-date';
 import { DaysOff } from './days-off';
 import { Period } from './planner';
 
@@ -20,14 +20,29 @@ export function enjoyedDays(days: number, sellThird: boolean): number {
   return sellThird ? days - Math.floor(days / SELLABLE_FRACTION) : days;
 }
 
-/** A workday not in the 2 days before a holiday or the weekly paid rest (art. 134 §3). */
-export function canStartClt(day: DayNumber, daysOff: DaysOff): boolean {
+/**
+ * A workday not in the 2 days before a holiday or the weekly paid rest (art. 134 §3). By default
+ * not before any other weekly day off either: many read the unworked Saturday as rest too, more so
+ * with 2 rest days a week (EC 141/2026), so Monday to Friday starts Monday to Wednesday.
+ * `beforeDayOff` takes the literal reading, where only the paid rest counts.
+ */
+export function canStartClt(day: DayNumber, daysOff: DaysOff, beforeDayOff = false): boolean {
   if (!daysOff.isWorkday(day)) return false;
   for (let ahead = 1; ahead <= CLT_NO_START_DAYS; ahead++) {
     const next = addDays(day, ahead);
     if (daysOff.isHoliday(next) || daysOff.isRestDay(next)) return false;
+    if (!beforeDayOff && daysOff.isWeeklyDayOff(next)) return false;
   }
   return true;
+}
+
+/** Weekdays (0 = Sunday) only the literal reading lets a vacation start on: Thursday for Mon–Fri. */
+export function literalOnlyStarts(workWeek: readonly number[]): number[] {
+  const week = new DaysOff(workWeek, []);
+  return [0, 1, 2, 3, 4, 5, 6]
+    .filter((day) => canStartClt(day, week, true) && !canStartClt(day, week))
+    .map((day) => weekday(day))
+    .sort((a, b) => a - b);
 }
 
 /**
@@ -40,11 +55,12 @@ export function cltCandidates(
   to: DayNumber,
   days: number,
   maxPeriods: number,
+  beforeDayOff = false,
 ): Period[] {
   const minLength = maxPeriods === 1 ? days : CLT_SHORT_PERIOD;
   const candidates: Period[] = [];
   for (let start = from; start <= to; start++) {
-    if (!canStartClt(start, daysOff)) continue;
+    if (!canStartClt(start, daysOff, beforeDayOff)) continue;
     let leave = start; // first day of leave from start on, within reach
     while (leave < start + days && !daysOff.isLeave(leave)) leave++;
     for (let length = minLength; length <= days; length++) {
